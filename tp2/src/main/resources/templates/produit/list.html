@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2> List de produits </h2>
+<p th:if="${lists.isEmpty(produits)}"> Aucun Produit</p>
+
+<ul>
+    <li th:each="p,stats:${produits}">
+        <span th:txt="${p.nom+ ' - '+ p.prix+ '$' +p.stock}"></span>
+    </li>
+</ul>
+</body>
+</html>
